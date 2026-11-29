@@ -5,7 +5,8 @@ A small Spanish trainer made for one student: Dad.
 Five-minute lessons for the trip: ordering in a fish restaurant (the
 **lubina**), asking for a **Rioja**, buying at the market, and the question
 words (*¿qué? ¿dónde? ¿cuándo? ¿cuánto?…*) that school Spanish leaves
-half-remembered. You hear a native voice, record yourself saying it, and the
+half-remembered. And the bike: up through Collserola to Tibidabo, the bike
+shop, the café stop, and telling people about Alpe d'Huez. You hear a native voice, record yourself saying it, and the
 app shows how close you got.
 
 It starts small on purpose. You add your own phrases as you go.
@@ -13,8 +14,8 @@ It starts small on purpose. You add your own phrases as you go.
 | On the home screen | What it's for |
 |---|---|
 | **Match** | A game: pair the Spanish with the English |
-| **Practice** | The lessons, in order: Saludos, El restaurante, El mercado, and then **Your phrases** |
-| **Words** | Question words and restaurant words, each with a silly picture to help you remember it |
+| **Practice** | The lessons, in order: Saludos, El restaurante, El mercado, **En bici**, and then **Your phrases** |
+| **Words** | Question words, restaurant words and bike words, each with a silly picture to help you remember it |
 | **Add phrases** | Type what you want to say, in English. You get it back in Spanish and it's added to Practice |
 | **All Phrases** | Every phrase in the app, searchable |
 

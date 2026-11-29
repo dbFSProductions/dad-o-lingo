@@ -264,13 +264,14 @@ state below changed, update this one.
 
 ## State
 
-- **v2 / `dadolingo-v2`** — `js/version.js` first, `sw.js` second.
+- **v3 / `dadolingo-v3`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
   unreachable; `about.js` is precached but never opened).
-- The course: Saludos (2 lessons), El restaurante (4), El mercado (3) behind
-  Practice, then "Your phrases" — everything Dad adds. Palabras (4 lessons:
-  question words ×2, restaurant words ×2) behind Words. No cava, no El pasado.
+- The course: Saludos (2 lessons), El restaurante (4), El mercado (3), En bici
+  (4) behind Practice, then "Your phrases" — everything Dad adds. Palabras (5
+  lessons: question words ×2, restaurant words ×2, bike words) behind Words.
+  No cava, no El pasado.
 - A fresh install opens on Setup. `notes/setup.md`.
 - Default voice is Álvaro (male), since Dad is copying it.

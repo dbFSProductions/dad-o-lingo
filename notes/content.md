@@ -51,3 +51,18 @@ ticks and the streak record what Mum has done, they don't gate what she may do
 next. The old sequential unlocking and its "Unlock all" testing toggle are
 gone — don't reintroduce gating as a "fix" for the path looking uniformly
 available.
+
+## Dad-o-lingo's course (v1, v3)
+
+Dad's course is his own, not a cut-down copy of Mum's: masculine forms,
+focusNotes that assume school Spanish is in there somewhere, and no cava.
+At v1: Saludos, El restaurante (the fish, *la lubina*, and a Rioja), El
+mercado, and Palabras led by the question words.
+
+**v3 added En bici**, because Dad loves cycling and is bringing his bike to
+ride Collserola and up to Tibidabo. He has ridden all over the UK and France
+and up Alpe d'Huez, so lesson 2 is him talking about that: it's what starts
+conversations with other cyclists. The other lessons are asking the way, the
+bike shop, and the café stop (filling the *bidón*, the *fuentes* in
+Collserola). Palabras gained a bike-words lesson (`palabras-5`). A note for
+whoever edits it: Collserola is Catalan, so its ll is an l.

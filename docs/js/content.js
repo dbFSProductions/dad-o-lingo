@@ -9,6 +9,9 @@
 //   Saludos         hello, please, thank you, "sorry, I don't speak much"
 //   El restaurante  a table, the fish (la lubina!), a Rioja, and the bill
 //   El mercado      the fish counter, cheese and ham, paying
+//   En bici         Dad loves cycling and is bringing his bike: Collserola,
+//                   Tibidabo, the bike shop, the café stop, and talking
+//                   about the rides he's done (the UK, France, Alpe d'Huez)
 //   Palabras        the question words (what / where / when / how much...)
 //                   and the restaurant words, each with a daft picture
 //
@@ -421,6 +424,179 @@ export const COURSE = [
       },
     ],
   },
+  {
+    id: "bici",
+    title: "En bici",
+    subtitle: "Collserola, Tibidabo, and the café stop",
+    color: "#ff4b4b",
+    colorDark: "#e04343",
+    lessons: [
+      {
+        id: "bici-1",
+        title: "Which way?",
+        phrases: [
+          {
+            id: "bici-1-1",
+            text: "¿Por dónde se sube al Tibidabo?",
+            translation: "Which way do you go up to Tibidabo?",
+            focusNote:
+              "por DON-de se SU-be al ti-bi-DA-bo. 'Se sube' is 'one goes up' — the everyday way to ask a route without saying who. Stress Tibidabo on the DA.",
+          },
+          {
+            id: "bici-1-2",
+            text: "Voy hacia Collserola.",
+            translation: "I'm heading for Collserola.",
+            focusNote:
+              "'hacia' is A-thya — silent h, and the c is the Spain 'th'. Collserola is Catalan: kol-se-RO-la, and the ll there is an l, not a y.",
+          },
+          {
+            id: "bici-1-3",
+            text: "¿Está muy lejos?",
+            translation: "Is it very far?",
+            focusNote:
+              "LE-hos — the j is the throaty one from 'loch'. Locals on foot will give you walking times; halve them on the bike.",
+          },
+          {
+            id: "bici-1-4",
+            text: "¿Hay mucha cuesta?",
+            translation: "Is there much of a climb?",
+            focusNote:
+              "KWES-ta — one gliding syllable then 'ta'. 'Cuesta' is a slope or a hill on a road; 'cuesta arriba' is uphill, 'cuesta abajo' down.",
+          },
+          {
+            id: "bici-1-5",
+            text: "¿Se puede ir en bici por aquí?",
+            translation: "Can you cycle this way?",
+            focusNote:
+              "BEE-thee — the c before i is the 'th' again, so 'bici' is bee-thee, not bee-see. Useful at the edge of the park, where some paths are walkers only.",
+          },
+        ],
+      },
+      {
+        id: "bici-2",
+        title: "Talking bikes",
+        phrases: [
+          {
+            id: "bici-2-1",
+            text: "Me encanta el ciclismo.",
+            translation: "I love cycling.",
+            focusNote:
+              "thee-KLEES-mo — the Spain 'th' at the front. 'Me encanta' is 'it delights me': the thing you love is the subject, so it's 'me encanta', never 'yo encanto'.",
+          },
+          {
+            id: "bici-2-2",
+            text: "He traído mi bici desde Inglaterra.",
+            translation: "I've brought my bike over from England.",
+            focusNote:
+              "tra-EE-do, three syllables — the accent splits the a and the i. Expect a reaction; bringing your own bike says you mean it.",
+          },
+          {
+            id: "bici-2-3",
+            text: "He hecho rutas por todo el Reino Unido y Francia.",
+            translation: "I've done rides all over the UK and France.",
+            focusNote:
+              "'He hecho' is e-E-cho — both h's silent, ch as in 'church'. 'Rutas' is the word cyclists use for rides. FRAN-thya, the Spain 'th' again.",
+          },
+          {
+            id: "bici-2-4",
+            text: "He subido el Alpe d'Huez.",
+            translation: "I've ridden up Alpe d'Huez.",
+            focusNote:
+              "su-BEE-do with a soft d. 'Subir' does the work of 'ride up' — no word for 'ride' needed. Any Spanish cyclist knows the twenty-one bends, so this one starts conversations.",
+          },
+          {
+            id: "bici-2-5",
+            text: "¡Qué subida más dura!",
+            translation: "What a tough climb!",
+            focusNote:
+              "su-BEE-da, DOO-ra with a tapped r. '¡Qué … más …!' is the Spanish way to exclaim — say it at the top, out of breath, to whoever else made it.",
+          },
+        ],
+      },
+      {
+        id: "bici-3",
+        title: "The bike shop",
+        phrases: [
+          {
+            id: "bici-3-1",
+            text: "Tengo un pinchazo.",
+            translation: "I've got a puncture.",
+            focusNote:
+              "peen-CHA-tho — ch as in 'church', and the z is the 'th'. The verb is 'pinchar': '¡He pinchado!' — I've punctured!",
+          },
+          {
+            id: "bici-3-2",
+            text: "¿Me puede arreglar la bici?",
+            translation: "Could you fix my bike?",
+            focusNote:
+              "a-rre-GLAR — the double rr is the rolled one. 'Me puede…' is the polite 'could you… for me'.",
+          },
+          {
+            id: "bici-3-3",
+            text: "Necesito una cámara de recambio.",
+            translation: "I need a spare inner tube.",
+            focusNote:
+              "ne-the-SEE-to — two Spain 'th's. An inner tube is 'una cámara' (it really is the same word as camera); a tyre is 'una cubierta' or 'un neumático'.",
+          },
+          {
+            id: "bici-3-4",
+            text: "¿Me deja una bomba?",
+            translation: "Could I borrow a pump?",
+            focusNote:
+              "BOM-ba — yes, a pump is 'a bomb'. 'Me deja' is 'will you lend me'. Bike shops will usually let you use theirs at the door.",
+          },
+          {
+            id: "bici-3-5",
+            text: "La cadena hace ruido.",
+            translation: "The chain's making a noise.",
+            focusNote:
+              "ka-DE-na, A-the RWEE-do — silent h in 'hace', and 'ruido' is two syllables, RWEE-do. Point at it while you say it.",
+          },
+        ],
+      },
+      {
+        id: "bici-4",
+        title: "The café stop",
+        phrases: [
+          {
+            id: "bici-4-1",
+            text: "¿Puedo dejar la bici aquí?",
+            translation: "Can I leave the bike here?",
+            focusNote:
+              "de-HAR — the throaty j. Ask before you lean it against the terrace; most places are happy to have it where you can see it.",
+          },
+          {
+            id: "bici-4-2",
+            text: "Un café con leche y un bocadillo, por favor.",
+            translation: "A white coffee and a sandwich, please.",
+            focusNote:
+              "bo-ka-DEE-yo — ll as 'y'. A bocadillo is a filled baguette, the proper cyclist's fuel; '¿de qué?' (filled with what?) is the next question — 'de jamón' always works.",
+          },
+          {
+            id: "bici-4-3",
+            text: "¿Me llena el bidón de agua?",
+            translation: "Could you fill my water bottle?",
+            focusNote:
+              "YE-na — ll as 'y' again. A cyclist's bottle is 'el bidón', same as in French. Bars will do it without a second thought.",
+          },
+          {
+            id: "bici-4-4",
+            text: "¿Hay una fuente por aquí?",
+            translation: "Is there a water fountain round here?",
+            focusNote:
+              "FWEN-te, one gliding syllable. Collserola has old 'fuentes' all over it, and the locals ride from one to the next.",
+          },
+          {
+            id: "bici-4-5",
+            text: "Hace un día perfecto para montar en bici.",
+            translation: "It's a perfect day for a ride.",
+            focusNote:
+              "A-the — silent h, Spain 'th'. 'Montar en bici' is 'to ride a bike'. Say it to anyone in Lycra and you've made a friend.",
+          },
+        ],
+      },
+    ],
+  },
   /* Palabras — single words, each with a sound-alike and a daft picture.
    *
    * Two piles. The question words first, because they are what school Spanish
@@ -431,7 +607,7 @@ export const COURSE = [
   {
     id: "palabras",
     title: "Palabras",
-    subtitle: "Question words and restaurant words, each with a silly picture",
+    subtitle: "Question words, restaurant words and bike words, each with a silly picture",
     color: "var(--purple)",
     colorDark: "var(--purple-dark)",
     lessons: [
@@ -656,6 +832,57 @@ export const COURSE = [
               "A frying pan full of bread rolls, sizzling.",
             focusNote:
               "PAN, short a as in 'cat', not 'pahn'. Bread comes with almost every meal — sometimes charged for.",
+          },
+        ],
+      },
+      {
+        id: "palabras-5",
+        title: "On the bike",
+        phrases: [
+          {
+            id: "palabras-5-1",
+            text: "la bici",
+            translation: "the bike",
+            sounds: "BEE-THEE",
+            picture: "A bee riding a tiny bike up Tibidabo, lisping 'thee you at the top'.",
+            focusNote:
+              "BEE-thee — the c before i is the Spain 'th'. Short for 'la bicicleta', and nobody says the long one.",
+          },
+          {
+            id: "palabras-5-2",
+            text: "la cuesta",
+            translation: "the hill, the climb",
+            sounds: "QUEST-a",
+            picture: "A knight on a road bike on a holy quest — to get to the top of the hill without getting off.",
+            focusNote:
+              "KWES-ta. 'Cuesta arriba' — uphill; 'cuesta abajo' — downhill.",
+          },
+          {
+            id: "palabras-5-3",
+            text: "el pinchazo",
+            translation: "the puncture",
+            sounds: "PINCH-a-tho",
+            picture: "A crab sitting on the road, pinching every tyre that rolls past — pssst.",
+            focusNote:
+              "peen-CHA-tho — ch as in 'church', z as 'th'.",
+          },
+          {
+            id: "palabras-5-4",
+            text: "el casco",
+            translation: "the helmet",
+            sounds: "CASK-o",
+            picture: "You ride wearing an empty wine cask on your head as a helmet, and it still smells of Rioja.",
+            focusNote:
+              "KAS-ko, two short a/o sounds.",
+          },
+          {
+            id: "palabras-5-5",
+            text: "la cadena",
+            translation: "the chain",
+            sounds: "CADENCE-a",
+            picture: "Your chain spinning so fast at high cadence it plays a tune, like a music box.",
+            focusNote:
+              "ka-DE-na, stress in the middle, soft d.",
           },
         ],
       },
