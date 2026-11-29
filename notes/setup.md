@@ -66,3 +66,13 @@ step with a fake device; the banner goes away when all three steps are green;
 address bar. All of it runs headless against a fake Azure synthesiser and a
 stubbed Worker. **None of it has been tried on an iPhone**, and that includes
 the clipboard Paste button, which asks for permission on iOS.
+
+## v2: a slow Gemini is not a failed setup
+
+The Worker checks the passcode before anything else, and `/health` then asks
+Gemini for one word inside a 20-second budget. On the first real setup Gemini
+timed out, the check went red, and the message ("The card builder said:
+Gemini took too long…") looked like the address or passcode was wrong. Both
+were right. Any 5xx from `/health` now counts as connected: the step goes
+green and says the AI was slow just now. A 401, 403 or 404, or no answer at
+all, still names the box to fix. Checked in `setup.js` against a stubbed 504.

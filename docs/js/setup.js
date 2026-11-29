@@ -349,6 +349,18 @@ async function checkBuilder() {
     await cardAssistant.test(settings);
     last.builder = { state: "ok", text: "The card builder works — you can add your own phrases." };
   } catch (error) {
+    /* The Worker checks the passcode before anything else, and /health then
+       asks Gemini for one word. So a 5xx means the address and passcode are
+       both right and only Gemini was slow or busy — that is not a setup
+       problem, and marking it red sent Fin hunting for a wrong passcode. */
+    if (error?.status >= 500) {
+      last.builder = {
+        state: "ok",
+        text: `Connected — the address and passcode are right. (The AI behind it was slow just now:
+          "${esc(error.message)}". If adding a phrase is slow, just try it again.)`,
+      };
+      return;
+    }
     last.builder = { state: "bad", text: builderAdvice(error) };
   }
 }

@@ -30,12 +30,16 @@ const GOOD = { k: "abc123", r: "North Europe", u: "assistant.invalid", p: "secre
     args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
   });
   let passcodeOk = true;
+  let geminiSlow = false;
   await page.route("https://assistant.invalid/**", (route) => {
     const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
     if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers });
     const auth = route.request().headers().authorization;
     if (!passcodeOk || auth !== "Bearer secret") {
       return route.fulfill({ status: 401, headers, contentType: "application/json", body: '{"error":"Unauthorised."}' });
+    }
+    if (geminiSlow) {
+      return route.fulfill({ status: 504, headers, contentType: "application/json", body: '{"error":"Gemini took too long to answer (gemini-x). Try again."}' });
     }
     return route.fulfill({ status: 200, headers, contentType: "application/json", body: '{"ok":true}' });
   });
@@ -87,6 +91,15 @@ const GOOD = { k: "abc123", r: "North Europe", u: "assistant.invalid", p: "secre
   await page.click(".setup-manual summary");
   await page.click("#setup-save");
   await page.waitForFunction(() => (document.getElementById("setup-checks")?.textContent.match(/✓/g) || []).length === 2);
+  // A slow Gemini behind a right passcode is still a working setup.
+  geminiSlow = true;
+  await page.click(".setup-manual summary");
+  await page.click("#setup-save");
+  await page.waitForFunction(() => /passcode are right/.test(document.getElementById("setup-checks")?.textContent || ""));
+  ok(/✓ Card builder/.test(await resultText()) && /slow just now/.test(await resultText()), "a slow Gemini still passes, and says so");
+  ok((await stored()).setupBuilderOk, "and is remembered as working");
+  geminiSlow = false;
+
   await page.click("#setup-mic");
   await page.waitForFunction(() => /microphone works/.test(document.getElementById("view").textContent));
   ok((await stored()).setupMicOk, "the microphone step passes");

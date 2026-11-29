@@ -264,7 +264,7 @@ state below changed, update this one.
 
 ## State
 
-- **v1 / `dadolingo-v1`** — `js/version.js` first, `sw.js` second.
+- **v2 / `dadolingo-v2`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
