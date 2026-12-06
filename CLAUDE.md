@@ -208,6 +208,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `match.js` plays Match: Read and Listen, the pair sizes, the tallies, the
   strip — against a fake Azure that writes down what it was asked to say. Run it after every change: a missing import
   shows up here.
+- `pitch-quiet.js`: a quiet take still draws the blue intonation line
+  (a fake microphone playing a synthetic phrase).
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `mumolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -264,7 +266,7 @@ state below changed, update this one.
 
 ## State
 
-- **v3 / `dadolingo-v3`** — `js/version.js` first, `sw.js` second.
+- **v4 / `dadolingo-v4`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
@@ -275,3 +277,6 @@ state below changed, update this one.
   No cava, no El pasado.
 - A fresh install opens on Setup. `notes/setup.md`.
 - Default voice is Álvaro (male), since Dad is copying it.
+- v4: the blue intonation line draws on quiet takes — the pitch
+  tracker's loudness gate is relative to the clip, not fixed. From Xerra's
+  v152. `notes/audio.md`.
