@@ -170,8 +170,11 @@ To find where something lives: `grep -n "function name" docs/js/*.js`.
 
 Each has a full argument in `notes/`. Do not reverse one without reading it.
 
-- **The score is the weakest word in the attempt** (`attemptScore`), not any
-  Azure aggregate.
+- **The score is the whole phrase** (`attemptScore`): each word the mean of
+  its *sounds*, the phrase the mean of its words (an omission is zero), and
+  a melody under 60 takes a little off — it never adds. From Deb-o-lingo's
+  v76–v77: the weakest word disheartened, and Azure's word scores let an
+  English accent through. Xerra keeps the weakest word. `notes/drill.md`.
 - **Nothing is locked.** Ticks and the streak record; they never gate.
 - **Level two is read off the attempts** (four good goes), and nothing
   demotes.
@@ -210,6 +213,11 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   shows up here.
 - `pitch-quiet.js`: a quiet take still draws the blue intonation line
   (a fake microphone playing a synthetic phrase).
+- `phrase-score.js`: the phrase score's sums, the melody on synthetic
+  tunes, and two goes in the drill with a synthetic model clip.
+- `score-accents.js`: the score against real takes of eight phrases said
+  three ways (best effort, guiri, impression), kept in `fixtures/`.
+- `word-say.js`: the hear-one-word buttons, pressed.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `mumolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -248,7 +256,7 @@ as it was written at the time, newest additions at the end.
 | `notes/home-and-navigation.md` | The header, the six tiles, the path, sections, list colours, page heads. |
 | `notes/content.md` | `COURSE`: the trip it is built round, ids, lesson size, focusNotes. |
 | `notes/data-and-editing.md` | The stores, overrides, `decorate()`, deleting, the editor and its AI rebuild. |
-| `notes/drill.md` | The drill card, the ask panel and kept notes, the weakest-word score, level two. |
+| `notes/drill.md` | The drill card, the ask panel and kept notes, the phrase score and its melody, level two. |
 | `notes/grammar.md` | El pasado: the dot-or-line gate, its colours, its sentences. |
 | `notes/vocab-pictures.md` | Palabras, Add a word, keyword pictures, drawings, gender, Imagine it again. |
 | `notes/replies-and-add.md` | Replies, the composer, the Add review. |
@@ -266,7 +274,7 @@ state below changed, update this one.
 
 ## State
 
-- **v4 / `dadolingo-v4`** — `js/version.js` first, `sw.js` second.
+- **v5 / `dadolingo-v5`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
@@ -280,3 +288,6 @@ state below changed, update this one.
 - v4: the blue intonation line draws on quiet takes — the pitch
   tracker's loudness gate is relative to the clip, not fixed. From Xerra's
   v152. `notes/audio.md`.
+- v5: the score is the whole phrase — each word by its sounds, a melody
+  under 60 costing a little; the weakest word can be heard on its own. From
+  Deb-o-lingo's v76–v77. `notes/drill.md`.

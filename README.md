@@ -74,8 +74,10 @@ screen also takes you there.
 ## Using it
 
 - **One lesson a day.** Practice → tap a circle. Listen, then hold the big
-  button and say it. The number is your **weakest word**, so 90 means every
-  word was 90 or better.
+  button and say it. The number is the **whole phrase**, built from every
+  sound Azure heard; 90 is really good, 75 is understandable. A tune unlike
+  the model's costs a few points. Your weakest word is named underneath with
+  a button to hear it on its own.
 - **Nothing is locked.** Jump straight to *El restaurante* if you're going out
   tonight.
 - **Adding phrases.** Tap **Add phrases** and type what you'd like to say, e.g.
