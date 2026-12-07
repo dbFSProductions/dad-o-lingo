@@ -218,6 +218,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `score-accents.js`: the score against real takes of eight phrases said
   three ways (best effort, guiri, impression), kept in `fixtures/`.
 - `word-say.js`: the hear-one-word buttons, pressed.
+- `eleven-voices.js`: the ElevenLabs voices in Settings, the drill asking
+  the Worker as family, and Azure standing in when it can't.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `mumolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -274,7 +276,7 @@ state below changed, update this one.
 
 ## State
 
-- **v5 / `dadolingo-v5`** — `js/version.js` first, `sw.js` second.
+- **v7 / `dadolingo-v7`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
@@ -291,3 +293,8 @@ state below changed, update this one.
 - v5: the score is the whole phrase — each word by its sounds, a melody
   under 60 costing a little; the weakest word can be heard on its own. From
   Deb-o-lingo's v76–v77. `notes/drill.md`.
+- v7: five ElevenLabs voices (Monserrat, Alfonso, Borja, Amparo,
+  Immaculada) after Elvira and Álvaro, spoken by the Worker on the family
+  key (`account: "family"`); Azure of the same gender stands in whenever
+  they can't. Settings' voice card has *Hear it*. From Mum-o-lingo's v35.
+  `notes/audio.md`.
