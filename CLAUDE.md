@@ -280,7 +280,7 @@ state below changed, update this one.
 
 ## State
 
-- **v9 / `dadolingo-v9`** — `js/version.js` first, `sw.js` second.
+- **v10 / `dadolingo-v10`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
@@ -307,3 +307,5 @@ state below changed, update this one.
   Mum-o-lingo's v36. `notes/audio.md`.
 - v9: a stylesheet from another version is fetched again at start-up
   (`--css-version` in app.css). From Mum-o-lingo's v34. `notes/project.md`.
+- v10: Match opens on Listen; a phone that had saved Read is moved once
+  (`matchListenSet`). From Mum-o-lingo's v37. `notes/home-and-navigation.md`.

@@ -156,3 +156,10 @@ mum-o-lingo"*.
   `./index.html` does now too.
 
 Asserted in `tools/checks/match.js`.
+
+### v10 — Match opens on Listen (from Mum-o-lingo's v37)
+
+Match's default is Listen, not Read. Every phone already had Read saved
+(`save()` writes the defaults), so `settings.load()` moves it to Listen once
+and records `matchListenSet`; Read chosen after that stays. Checked:
+`match.js`, the same assertions as Mum's.
