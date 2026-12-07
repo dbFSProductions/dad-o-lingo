@@ -175,3 +175,24 @@ was meant to change.
   ESLint `no-undef`, a line-for-line comparison against the old file, and an
   upgrade from v28 with its service worker installed, then offline. All of it
   headless, with Azure faked and the Worker stubbed.
+
+### v9 — a stale stylesheet fetches itself again (from Mum-o-lingo's v34)
+
+Mum's phone showed the Match strip unstyled: new scripts beside a stylesheet
+from before Match, most likely the stylesheet loaded under the old service
+worker and the scripts under the new one, which claims the page mid-load.
+The same can happen here. Mum-o-lingo's `notes/project.md` has the long form.
+
+- `app.css` ends with `:root { --css-version: "vNN" }`. `app.js` compares it
+  with `VERSION` at start-up and, if they differ, loads
+  `app.css?v=VERSION&fresh=…` and drops the old one once it has loaded.
+- The service worker sends any `fresh` request to the network
+  (`cache: "reload"`) and does not cache it.
+- The marker is a third version string; `stale-css.js` fails if it disagrees
+  with `js/version.js` or `sw.js`.
+
+Checked: `stale-css.js`. This repo's history starts after Match, so the stale
+stylesheet is today's with the `.match-strip` rules and the marker cut out.
+The strip comes out styled, the stale link is removed, and a current
+stylesheet isn't fetched twice. With the guard taken out, the check fails as
+Mum's phone did (an icon 334px wide). Not tried: the real race on an iPhone.

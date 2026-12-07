@@ -21,7 +21,9 @@ that feature.
    (use `.github/pull_request_template.md`); until it is on `main` nobody can
    try it.
 2. **Bump both version strings on any change under `docs/`**: `VERSION` in
-   `docs/js/version.js` (`vNN`) and in `docs/sw.js` (`mumolingo-vNN`). Read
+   `docs/js/version.js` (`vNN`) and in `docs/sw.js` (`dadolingo-vNN`) — and
+   the `--css-version` marker at the end of `docs/app.css` (`stale-css`
+   check fails if it lags). Read
    `main`'s values when you merge and bump past them. A change that ships
    nothing to the phone (this file, `notes/`, `tools/`) needs no bump.
 3. **Say the two version numbers** in the pull request and again when you
@@ -220,6 +222,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `word-say.js`: the hear-one-word buttons, pressed.
 - `eleven-voices.js`: the ElevenLabs voices in Settings, the drill asking
   the Worker as family, and Azure standing in when it can't.
+- `stale-css.js`: an old stylesheet served first is replaced; the three
+  version strings agree.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `mumolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -276,7 +280,7 @@ state below changed, update this one.
 
 ## State
 
-- **v8 / `dadolingo-v8`** — `js/version.js` first, `sw.js` second.
+- **v9 / `dadolingo-v9`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
@@ -301,3 +305,5 @@ state below changed, update this one.
 - v8: *Mix them up* (on by default) — each phrase its own voice of the
   seven, picked by its text (`voiceFor`); Hear it says a sentence. From
   Mum-o-lingo's v36. `notes/audio.md`.
+- v9: a stylesheet from another version is fetched again at start-up
+  (`--css-version` in app.css). From Mum-o-lingo's v34. `notes/project.md`.
