@@ -238,3 +238,13 @@ Azure only, which is what scoring needs.
 
 Checked: `tools/checks/eleven-voices.js`, the same as Mum's apart from the
 default and the button. Not tried: a real ElevenLabs call or the family key.
+
+### v8 — the voices mixed, and a sentence to test with (from Mum-o-lingo's v36)
+
+**Mix them up** (Settings → Voice, on by default): each phrase is said by one
+of all seven voices, picked by its text, so the same phrase always gets the
+same voice. Off, everything is the voice in the select (Álvaro by default).
+**Hear it** says *Buenas tardes. El jueves vamos a comer juntos, si te va
+bien.* instead of *Hola*. Setup's voice check still synthesises *Hola*
+silently: it only proves the key works. Mum-o-lingo's `notes/audio.md` has
+the reasoning. Checked: `eleven-voices.js`, as hers.

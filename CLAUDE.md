@@ -276,7 +276,7 @@ state below changed, update this one.
 
 ## State
 
-- **v7 / `dadolingo-v7`** — `js/version.js` first, `sw.js` second.
+- **v8 / `dadolingo-v8`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
@@ -298,3 +298,6 @@ state below changed, update this one.
   key (`account: "family"`); Azure of the same gender stands in whenever
   they can't. Settings' voice card has *Hear it*. From Mum-o-lingo's v35.
   `notes/audio.md`.
+- v8: *Mix them up* (on by default) — each phrase its own voice of the
+  seven, picked by its text (`voiceFor`); Hear it says a sentence. From
+  Mum-o-lingo's v36. `notes/audio.md`.
