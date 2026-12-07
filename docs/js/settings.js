@@ -1,11 +1,11 @@
 // Settings, the version panel and the storage line.
 
-import { LESSONS } from "./content.js";
-import { library, settings, progress, audioStore, VOICES, RECALL_AFTER } from "./store.js";
+import { COURSE_LANGUAGE, LESSONS } from "./content.js";
+import { library, settings, progress, audioStore, VOICES, RECALL_AFTER, azureVoiceFor, isElevenVoice } from "./store.js";
 import { speech } from "./speech.js";
 import { VERSION } from "./version.js";
 import { setupProgress } from "./setup.js";
-import { esc, homeLink, toast, view } from "./core.js";
+import { esc, homeLink, player, toast, view } from "./core.js";
 import { render } from "./app.js";
 
 // ---------------------------------------------------------------- settings
@@ -38,7 +38,10 @@ export function renderSettings() {
             (v) => `<option value="${v.id}" ${v.id === settings.azureVoice ? "selected" : ""}>${esc(v.name)} · ${esc(v.detail)}</option>`
           ).join("")}
         </select></label>
-      <p class="tiny muted" style="margin:0">Lessons you've already heard keep the old voice until you clear the audio cache below.</p>
+      <button class="btn" id="s-voice-test" style="width:100%">Hear it</button>
+      <div id="s-voice-result" style="margin-top:10px"></div>
+      <p class="tiny muted" style="margin:0">Lessons you've already heard keep the old voice until you clear the audio cache below.
+        The ElevenLabs voices come through the card assistant; whenever they can't answer, Elvira or Álvaro speak instead.</p>
     </div>
 
     <div class="section-label">Lessons</div>
@@ -117,6 +120,41 @@ export function renderSettings() {
   document.getElementById("s-voice").onchange = (event) => {
     settings.azureVoice = event.target.value;
     settings.save();
+    document.getElementById("s-voice-result").innerHTML = "";
+  };
+
+  /* Says "Hola" in the chosen voice and, for an ElevenLabs one, says plainly
+     whether it answered or which Azure voice will stand in. */
+  document.getElementById("s-voice-test").onclick = async () => {
+    const box = document.getElementById("s-voice-result");
+    const chosen = VOICES.find((v) => v.id === settings.azureVoice);
+    const standIn = VOICES.find((v) => v.id === azureVoiceFor(settings.azureVoice));
+    if (!settings.hasAzure) {
+      box.innerHTML = `<div class="notice">Needs the speech key — <button class="link" data-open-setup>finish Setup</button>.</div>`;
+      return;
+    }
+    box.innerHTML = `<p class="small muted"><span class="spinner"></span> Asking…</p>`;
+    try {
+      if (isElevenVoice(settings.azureVoice) && settings.hasAssistant) {
+        try {
+          const blob = await speech.testEleven("Hola", COURSE_LANGUAGE, settings);
+          box.innerHTML = `<div class="notice good">${esc(chosen.name)} is working.</div>`;
+          player.play(blob).catch(() => {});
+          return;
+        } catch (error) {
+          box.innerHTML = `<div class="notice bad">ElevenLabs isn't answering: ${esc(error.message)} ${esc(standIn.name)} will speak instead.</div>`;
+        }
+      }
+      const blob = await speech.synthesise("Hola", COURSE_LANGUAGE, settings);
+      if (!isElevenVoice(settings.azureVoice)) {
+        box.innerHTML = `<div class="notice good">${esc(chosen.name)} is working.</div>`;
+      } else if (!settings.hasAssistant) {
+        box.innerHTML = `<div class="notice">${esc(chosen.name)} needs the card assistant — until then ${esc(standIn.name)} will speak.</div>`;
+      }
+      player.play(blob).catch(() => {});
+    } catch (error) {
+      box.innerHTML = `<div class="notice bad">${esc(speech.lastError ?? error.message)}</div>`;
+    }
   };
 
   document.getElementById("s-prefetch").onclick = async () => {

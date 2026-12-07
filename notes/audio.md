@@ -220,3 +220,21 @@ records one go in the drill through a fake microphone playing the phrase at RMS
 It fails on the old code (0 px). It does not look for the green line: the fake
 Azure's model clip has no pitch in it. This is a synthetic voice through a fake
 microphone, not a real iPhone recording.
+
+### v7 — five ElevenLabs voices, with Azure standing in (from Mum-o-lingo's v35)
+
+Ported from Mum-o-lingo's v35; her `notes/audio.md` has the full reasoning.
+Monserrat, Alfonso, Borja, Amparo and Immaculada are in Settings → Voice after
+Elvira and Álvaro, and Álvaro stays the default. They are spoken by the shared
+Worker's `/speak` as `account: "family"`, charged to the family's own
+ElevenLabs key. Whenever that can't answer, the Azure voice of the same gender
+says it: Elvira for the women, Álvaro for the men.
+
+This fork's own difference: the keys live on Setup, so there was no Save and
+test in Settings. The voice card has a **Hear it** button instead. It says
+*Hola* in the chosen voice and, for an ElevenLabs voice, says whether it
+answered or which Azure voice will stand in. Setup's voice check still tests
+Azure only, which is what scoring needs.
+
+Checked: `tools/checks/eleven-voices.js`, the same as Mum's apart from the
+default and the button. Not tried: a real ElevenLabs call or the family key.
