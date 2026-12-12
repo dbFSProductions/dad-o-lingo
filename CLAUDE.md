@@ -224,6 +224,9 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   the Worker as family, and Azure standing in when it can't.
 - `stale-css.js`: an old stylesheet served first is replaced; the three
   version strings agree.
+- `review-fixes.js`: the fixes from Xerra's reviews — the mic on a second
+  tap, restore against the real storage quota, a refused save, the restore
+  sheet, the cache filter, the download skipping ElevenLabs.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `mumolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -280,7 +283,7 @@ state below changed, update this one.
 
 ## State
 
-- **v10 / `dadolingo-v10`** — `js/version.js` first, `sw.js` second.
+- **v11 / `dadolingo-v11`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
   the cog. Sobre mí and The Past have no tile (their code is still here,
@@ -309,3 +312,8 @@ state below changed, update this one.
   (`--css-version` in app.css). From Mum-o-lingo's v34. `notes/project.md`.
 - v10: Match opens on Listen; a phone that had saved Read is moved once
   (`matchListenSet`). From Mum-o-lingo's v37. `notes/home-and-navigation.md`.
+- v11: from Xerra's code reviews (its v181–v182) — a second tap on Record no
+  longer leaves the mic open; a backup is checked whole, Settings shows what
+  a restore replaces, and one that fails part way is rolled back; a refused
+  save is toasted; the service worker clears only `dadolingo-*` caches;
+  Download all lesson audio skips the ElevenLabs voices. `notes/project.md`.
