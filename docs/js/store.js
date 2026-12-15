@@ -25,6 +25,7 @@ const KEYS = {
   replies: "dadolingo.replies",
   aboutMe: "dadolingo.aboutMe",
   match: "dadolingo.match",
+  build: "dadolingo.build",
 };
 
 // The fields an edit can touch. Course phrases are code, so editing one is
@@ -797,6 +798,8 @@ export const library = {
         aboutMe: aboutMe.turns,
         // Match's tallies: pairs, rounds, clean rounds and the best times.
         match: matchTally.data(),
+        // Build's tallies: sentences built, rounds, clean rounds.
+        build: buildTally.data(),
       },
       null,
       2
@@ -874,6 +877,7 @@ export const library = {
     aboutMe.replace(Array.isArray(parsed.aboutMe) ? parsed.aboutMe : []);
     // Backups from before Match have no tallies; keep what is here then.
     if (parsed.match && typeof parsed.match === "object") matchTally.replace(parsed.match);
+    if (parsed.build && typeof parsed.build === "object") buildTally.replace(parsed.build);
     if (parsed.progress) {
       progress.lessons = parsed.progress.lessons ?? {};
       progress.streak = parsed.progress.streak ?? { count: 0, lastDay: null };
@@ -991,6 +995,50 @@ export const matchTally = {
   /** The best clean time for one kind of round, or null. */
   bestFor(mode) {
     return this.bests[mode] ?? null;
+  },
+};
+
+/* Build's lifetime numbers: sentences built (not shown), rounds, clean
+   rounds. Deb-o-lingo keeps them inside her prizes (`awards.build`); Dad-o-lingo
+   has no prizes, so they stand alone, like `matchTally`. A built
+   sentence writes no attempt — see build.js. */
+
+export const buildTally = {
+  total: 0,
+  rounds: 0,
+  perfect: 0,
+
+  load() {
+    this.replace(readJSON(KEYS.build, {}), false);
+  },
+
+  data() {
+    return { total: this.total, rounds: this.rounds, perfect: this.perfect };
+  },
+
+  save() {
+    writeJSON(KEYS.build, this.data());
+  },
+
+  replace(data, save = true) {
+    const d = data && typeof data === "object" ? data : {};
+    this.total = Number(d.total) || 0;
+    this.rounds = Number(d.rounds) || 0;
+    this.perfect = Number(d.perfect) || 0;
+    if (save) this.save();
+  },
+
+  /** One sentence built without being shown. */
+  recordBuilt() {
+    this.total += 1;
+    this.save();
+  },
+
+  /** A round finished. */
+  recordBuildRound({ misses }) {
+    this.rounds += 1;
+    if (!misses) this.perfect += 1;
+    this.save();
   },
 };
 

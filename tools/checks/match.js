@@ -24,7 +24,7 @@ const recordingAzure = `(${fakeAzure})();
   const esCards = () => page.$$eval('.match-card[data-side="es"]', (els) => els.map((e) => ({ id: e.dataset.id, text: e.textContent.trim(), listen: e.classList.contains("match-listen") })));
 
   await page.waitForSelector("[data-open-match]");
-  ok((await page.$$(".tiles .tile")).length === 4, "the four squares are still four");
+  ok((await page.$$(".tiles .tile")).length === 5, "the five squares are still five (Build since v14)");
   ok((await page.textContent(".match-strip")).includes("Pair the Spanish"), "the strip invites a first round");
   const shots = process.env.SHOTS;
   if (shots) await page.screenshot({ path: `${shots}/match-home.png` });

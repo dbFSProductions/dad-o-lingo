@@ -561,6 +561,10 @@ button { font: inherit; }
 .tile-purple { background: var(--purple); box-shadow: 0 4px 0 var(--purple-dark); }
 .tile-orange { background: var(--orange); box-shadow: 0 4px 0 var(--orange-dark); }
 .tile-green { background: var(--green); box-shadow: 0 4px 0 var(--green-dark); }
+.tile-pink { background: var(--pink); box-shadow: 0 4px 0 var(--pink-dark); }
+/* An odd square out (five since Build, v14) spans the last row rather than
+   sitting alone in half of it. */
+.tiles > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 96px; }
 
 /* Quick's answer. The phrase is the biggest thing on the page because it is
    the only thing you came for, and Listen is full width under it — this is a
@@ -1570,6 +1574,102 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
 .setup-banner:active { transform: translateY(3px); box-shadow: none; }
 #quick-manual summary { cursor: pointer; }
 
+/* ------------------------------------------------------------------ build
+   Build, the sentence game (js/build.js), from Mum-o-lingo at v14 (hers from Deb-o-lingo). */
+
+/* The prompt in English, the line he builds, and the tray under it. A tile
+   taken from the tray leaves its outline behind, so the tray never reflows
+   under his thumb — the same reason Match's pairs never leave their slots. */
+.build-card { display: grid; gap: 14px; }
+.build-prompt { margin: 0; font-size: 1.25rem; font-weight: 900; line-height: 1.3; }
+.build-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 62px;
+  padding: 8px 0 10px;
+  border-bottom: 2px solid var(--line);
+}
+.build-empty { color: var(--text-3); font-weight: 700; }
+.build-said { font-size: 1.3rem; font-weight: 900; color: var(--green-dark); }
+.build-card.solved .build-line { border-bottom-color: var(--green); }
+.build-verdict { margin: 0; font-weight: 800; color: var(--green-dark); }
+.build-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.build-tile {
+  padding: 9px 13px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.build-tile:active { transform: translateY(2px); border-bottom-width: 2px; }
+.build-line .build-tile { border-color: var(--pink); }
+.build-tile.build-gap { visibility: hidden; }
+.build-tile.miss { animation: match-shake 0.4s; }
+
+/* What a Check found, kept until a tile moves. Filled, not outlined — the
+   first cut was a red border on a pink one for half a second, and she
+   couldn't see it — and each with a glyph, so colour is never the only
+   signal. */
+.build-line .build-tile.mark-ok { background: var(--green); border-color: var(--green-dark); color: #fff; }
+.build-line .build-tile.mark-place { background: var(--gold); border-color: var(--gold-dark); color: #4b4b4b; }
+.build-line .build-tile.mark-out { background: var(--red); border-color: var(--red-dark); color: #fff; text-decoration: line-through; }
+.build-tile.mark-ok::after { content: " ✓"; }
+.build-tile.mark-place::after { content: " ↔"; }
+.build-tile.mark-out::after { content: "\00a0✕"; display: inline-block; text-decoration: none; }
+.build-hint {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border-left: 5px solid var(--orange);
+  background: color-mix(in srgb, var(--orange) 12%, var(--surface));
+  font-weight: 700;
+  line-height: 1.35;
+}
+.build-hint[hidden] { display: none; }
+
+/* Now say it, under a built line — from Xerra's Build (its v167–v176).
+   Listen filled in the model's green, Yours the same size in his blue and
+   faded until there is a take: the colours of the two waveforms. */
+.say-box {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.say-label { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); }
+.say-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.say-row .say-listen, .say-row .say-yours { flex: 1; min-height: 54px; font-size: 1rem; padding-left: 8px; padding-right: 8px; }
+.say-btn-main { display: inline-flex; align-items: center; gap: 7px; }
+.say-row .btn svg { width: 14px; height: 14px; fill: currentColor; }
+.say-row .say-yours[disabled] { opacity: 0.35; }
+.say-record { width: 60px; height: 60px; flex: none; box-shadow: 0 4px 0 var(--green-dark); }
+.say-record:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+.say-record.recording { box-shadow: 0 4px 0 var(--red-dark); }
+.say-record svg { width: 26px; height: 26px; }
+.say-record:disabled { opacity: 0.45; cursor: default; }
+.say-note { margin: 0; text-align: center; }
+.say-result { display: flex; align-items: center; gap: 12px; }
+.say-result:empty { display: none; }
+.say-result-text { display: grid; gap: 2px; font-size: 0.9rem; line-height: 1.4; }
+.say-result-text span { font-size: 0.82rem; overflow-wrap: anywhere; }
+.say-chips { margin-top: 2px; }
+.say-chip { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-weight: 700; font-size: 0.92rem; }
+.say-chip svg { width: 10px; height: 10px; fill: currentColor; opacity: 0.6; }
+.say-chip b { margin-left: 2px; }
+.say-chip.busy { box-shadow: inset 0 0 0 2px var(--green); }
+.say-chip-note { margin: 0; text-align: center; }
+
 /* Which version this stylesheet belongs to. app.js reads it at start-up and,
    if it is not the VERSION the scripts were built with, fetches app.css
    again from the network. Mum's phone (Mum-o-lingo v34) showed the Match strip unstyled —
@@ -1579,4 +1679,4 @@ input[type="range"] { width: 100%; accent-color: var(--green); }
    one, which claims the page mid-load). This catches it whatever the route.
    Bump with VERSION in js/version.js and sw.js; checks/stale-css.js fails if
    the three disagree. */
-:root { --css-version: "v13"; }
+:root { --css-version: "v14"; }

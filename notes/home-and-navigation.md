@@ -163,3 +163,45 @@ Match's default is Listen, not Read. Every phone already had Read saved
 (`save()` writes the defaults), so `settings.load()` moves it to Listen once
 and records `matchListenSet`; Read chosen after that stays. Checked:
 `match.js`, the same assertions as Mum's.
+
+## v14: Build, from Mum-o-lingo, with Now say it
+
+Asked for as *"bring the voice record feature in the sentence build from
+xerra into Mum lingo and Dad lingo"*. This app had no Build, so it came over
+whole from Mum-o-lingo (hers from Deb-o-lingo at Mum's v38), with Xerra's
+*Now say it* added in both at once (Mum's v42).
+
+**The game** is Mum's `build.js` unchanged: an English prompt, a tray of
+tiles (the frame's chunks, the article, the noun, three decoys), Check, marks
+and one hint, Show me after two misses, the sentence said as it lands, a
+round of six, a lifetime `buildTally` (in Export / Import as `build`). Like
+Match, a built sentence writes no attempt.
+
+**The frames are Dad's own** (`FRAMES` in `content.js`), round his Palabras
+nouns — the table and the plate, and the bike: *¿Me pone …?*, *¿Me trae …?*,
+*Necesito …*, *¿Dónde está …?*, *Tengo …* (*un pinchazo*), *¿Cuánto cuesta
+…?*, *Mira …* (*la cuesta*), *Me gusta …*. Thirteen of his fourteen nouns; not
+*el agua*, the el word that is feminine. Read by eye with `BUILD_PRINT=1
+tools/checks/build.js` before merging, which took out two: *Mira el
+camarero* (Spanish wants the personal a, *mira al camarero*, which the
+frame can't make) and *¿Me pone un pescado?* (nobody orders "a fish").
+
+**Home** has five squares: Build is third, pink, beside Words, whose nouns
+it is made of; All Phrases, now the odd one out, spans the last row rather
+than sitting alone in half of it (`.tiles > .tile:last-child:nth-child(odd)`).
+
+**`sayAloud`'s latest call wins** (Mum's v38 fix, ported): with the voices
+mixed, the last tile's clip from an ElevenLabs voice could land after the
+whole sentence from Azure and cut it off. A clip overtaken by a newer call is
+cached but not played. Asserted in `build.js`.
+
+**Now say it** — from Xerra's Build (its v167–v176). Under the built line:
+Listen (filled green), the mic, and Yours (filled blue, the same size, faded
+until there is a take). Scored this app's way, `attemptScore` — the whole
+phrase, each word by its sounds; no model melody here, so the words alone —
+with the verdicts of `renderScore`, the weakest word named under its guards,
+and a chip per word that says the word alone (slowly on a second tap).
+Without the speech key he can still record and play Yours. Next waits while
+recording or scoring; Next, Finish and Home stop a take. Nothing is filed.
+`tools/checks/build-say.js`.
+

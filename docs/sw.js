@@ -6,7 +6,7 @@
 
 // Bumped with VERSION in js/version.js — Settings shows the two side by side,
 // so forgetting one of them shows up as two different numbers on screen.
-const VERSION = "dadolingo-v13";
+const VERSION = "dadolingo-v14";
 const SHELL = [
   "./",
   "./index.html",
@@ -19,6 +19,7 @@ const SHELL = [
   "./js/core.js",
   "./js/drill.js",
   "./js/match.js",
+  "./js/build.js",
   "./js/path.js",
   "./js/phrases.js",
   "./js/pictures.js",

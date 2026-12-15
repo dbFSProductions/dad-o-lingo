@@ -890,6 +890,93 @@ export const COURSE = [
   },
 ];
 
+/* Build's sentences (build.js, ported from Mum-o-lingo at v14): a frame with
+   a gap for one of the Palabras nouns, said the way the trip needs it — at the
+   table and on the bike. `article` is which pair the gap takes: indef
+   (un / una), def (el / la), a (al / a la). `nouns` are Palabras ids, which
+   must start with el or la; `english` overrides the gloss read off a card's
+   translation where it would read badly in the sentence. `gist` is what a
+   frame's opening means, for the hint when it turns up as a decoy in another
+   sentence. Dad's own sentences, not Mum's — port the machinery, never the
+   scenes. Not el agua: an el word that is feminine, where un / al would be
+   wrong (`nounFor` refuses it anyway). Not *Mira* with a person: Spanish
+   wants the personal a (*mira al camarero*), which this frame can't say.
+   Not *¿Me pone un pescado?*: nobody orders "a fish". */
+export const FRAMES = [
+  {
+    id: "frame-pone",
+    gist: "could I have",
+    es: "¿Me pone {np}, por favor?",
+    en: "Could I have {np}, please?",
+    tiles: ["me pone", "{np}", "por favor"],
+    article: "indef",
+    nouns: ["palabras-4-3", "palabras-4-2"],
+  },
+  {
+    id: "frame-trae",
+    gist: "could you bring me",
+    es: "¿Me trae {np}, por favor?",
+    en: "Could you bring me {np}, please?",
+    tiles: ["me trae", "{np}", "por favor"],
+    article: "def",
+    nouns: ["palabras-3-4", "palabras-3-3", "palabras-4-5", "palabras-4-3"],
+  },
+  {
+    id: "frame-necesito",
+    gist: "I need",
+    es: "Necesito {np}.",
+    en: "I need {np}.",
+    tiles: ["necesito", "{np}"],
+    article: "indef",
+    nouns: ["palabras-3-5", "palabras-3-1", "palabras-5-4", "palabras-5-1", "palabras-5-5"],
+  },
+  {
+    id: "frame-donde",
+    gist: "where is",
+    es: "¿Dónde está {np}?",
+    en: "Where is {np}?",
+    tiles: ["dónde está", "{np}"],
+    article: "def",
+    nouns: ["palabras-3-2", "palabras-5-1", "palabras-5-4", "palabras-3-3", "palabras-3-1"],
+  },
+  {
+    id: "frame-tengo",
+    gist: "I've got",
+    es: "Tengo {np}.",
+    en: "I've got {np}.",
+    tiles: ["tengo", "{np}"],
+    article: "indef",
+    nouns: ["palabras-5-3", "palabras-5-1", "palabras-5-4"],
+  },
+  {
+    id: "frame-cuanto",
+    gist: "how much is",
+    es: "¿Cuánto cuesta {np}?",
+    en: "How much is {np}?",
+    tiles: ["cuánto cuesta", "{np}"],
+    article: "def",
+    nouns: ["palabras-4-2", "palabras-4-1", "palabras-4-3", "palabras-5-1", "palabras-5-4"],
+  },
+  {
+    id: "frame-mira",
+    gist: "look at",
+    es: "Mira {np}.",
+    en: "Look at {np}.",
+    tiles: ["mira", "{np}"],
+    article: "def",
+    nouns: ["palabras-5-2", "palabras-5-5", "palabras-5-1", "palabras-5-4"],
+  },
+  {
+    id: "frame-gusta",
+    gist: "I like",
+    es: "Me gusta {np}.",
+    en: "I like {np}.",
+    tiles: ["me gusta", "{np}"],
+    article: "def",
+    nouns: ["palabras-4-1", "palabras-4-3", "palabras-4-5", "palabras-4-2", "palabras-5-1"],
+  },
+];
+
 // Flat lookups, built once.
 export const LESSONS = COURSE.flatMap((unit) =>
   unit.lessons.map((lesson) => ({ ...lesson, unit }))
