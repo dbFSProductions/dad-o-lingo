@@ -7,12 +7,13 @@
 // Nothing is locked. Every node is open from the first launch — the ticks and
 // the streak record what Mum has done, they don't gate what she may do next.
 
-import { library, settings, progress, aboutMe, matchTally, storageHealth } from "./store.js";
+import { library, settings, progress, aboutMe, matchTally, buildTally, storageHealth } from "./store.js";
 import { state, stopEverything, view, toast } from "./core.js";
 import { renderAbout } from "./about.js";
 import { renderAdd, renderAddWord } from "./add.js";
 import { renderComplete, renderDrill } from "./drill.js";
 import { renderMatch, startMatch } from "./match.js";
+import { renderBuild, startBuild } from "./build.js";
 import { renderPath } from "./path.js";
 import { renderPhrases } from "./phrases.js";
 import { renderQuick } from "./quick.js";
@@ -37,12 +38,14 @@ function goHome() {
   state.lesson = null;
   state.section = null;
   state.match = null;
+  state.build = null;
   render();
 }
 
 view.addEventListener("click", (event) => {
   if (event.target.closest("[data-go-home]")) return goHome();
   if (event.target.closest("[data-open-match]")) return startMatch();
+  if (event.target.closest("[data-open-build]")) return startBuild();
   if (event.target.closest("[data-open-settings]")) {
     stopEverything();
     state.tab = "settings";
@@ -89,6 +92,7 @@ export function render() {
     return renderPath(state.section);
   }
   if (state.tab === "match") return renderMatch();
+  if (state.tab === "build") return renderBuild();
   if (state.tab === "add") return renderAdd();
   if (state.tab === "add-word") return renderAddWord();
   if (state.tab === "setup") return renderSetup();
@@ -111,6 +115,7 @@ library.load();
 progress.load();
 aboutMe.load();
 matchTally.load();
+buildTally.load();
 state.showTranslation = settings.showTranslationUpFront;
 
 /* Dad-o-lingo opens on Setup until the keys are in, so the first thing he sees

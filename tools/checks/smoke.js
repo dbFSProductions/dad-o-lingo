@@ -39,7 +39,7 @@ const WORKER_ROUTES = {
   // Home: the header, the week strip and the tiles.
   await page.waitForSelector(".tile");
   const tiles = (await page.$$(".tile")).length;
-  ok(tiles === 4, `home has its four tiles (${tiles})`);
+  ok(tiles === 5, `home has its five tiles (${tiles})`);
   ok(!(await page.$("[data-about]")) && !(await page.$('[data-section="past"]')), "no Sobre mí or The Past tile");
   ok(await page.$(".setup-banner"), "home says setup is not finished");
   ok(await page.$(".wordmark"), "wordmark");

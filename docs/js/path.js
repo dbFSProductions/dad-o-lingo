@@ -1,7 +1,7 @@
 // The home tiles and the path: units, sections, lessons, and the nodes at the end of the course.
 
 import { COURSE, LESSONS, lessonById } from "./content.js";
-import { library, settings, progress, matchTally, ABOUT_DECK, WORDS_DECK } from "./store.js";
+import { library, settings, progress, matchTally, buildTally, ABOUT_DECK, WORDS_DECK } from "./store.js";
 import {
   COG_SVG, STAR_SVG, esc, flameSVG, homeLink, parrotSVG, shuffle, state, stopEverything, toast, view,
 } from "./core.js";
@@ -416,6 +416,12 @@ export function renderPath(section = null) {
       { key: "words", title: SECTION_TITLES.words.title, blurb: SECTION_TITLES.words.sub, colour: "purple",
         count: `${count("palabras")} words`,
         mark: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M3 16l5-4 4 3 3-2 6 5"/></svg>` },
+      /* Build, the sentence game, from Mum-o-lingo at v14: putting words
+         together is the step after Match. Third, beside Words, whose nouns
+         it is made of; with five squares All Phrases spans the last row. */
+      { key: "build", title: "Build", blurb: "Put a Spanish sentence together", colour: "pink",
+        count: buildTally.total ? `${buildTally.total} sentence${buildTally.total === 1 ? "" : "s"} built` : "Build a sentence",
+        mark: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="8" height="6" rx="1.5"/><rect x="13" y="13" width="8" height="6" rx="1.5"/><rect x="8" y="5" width="8" height="6" rx="1.5"/></svg>` },
       { key: "quick", title: "Add phrases", blurb: "Type it in English, get the Spanish", colour: "orange",
         count: asked ? `${asked} added so far` : settings.hasAssistant ? "Add your first" : "Needs setting up",
         mark: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>` },
@@ -430,7 +436,7 @@ export function renderPath(section = null) {
           .map(
             (tile) => `
           <button class="tile tile-${tile.colour}" ${
-            tile.key === "about" ? `data-about="1"` : `data-section="${tile.key}"`
+            tile.key === "about" ? `data-about="1"` : tile.key === "build" ? `data-open-build="1"` : `data-section="${tile.key}"`
           }>
             <span class="tile-mark" aria-hidden="true">${tile.mark}</span>
             <span class="tile-title">${esc(tile.title)}</span>

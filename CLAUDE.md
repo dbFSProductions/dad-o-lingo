@@ -84,6 +84,7 @@ module per page. Older notes that say "in app.js" mean one of these.
 | `core.js` | Shared by everything: `view`, `state`, `player`, `esc`, `toast`, sheets, `armDelete`, `sayAloud`, `noVoice`, `starButton`, `homeLink`, `stopEverything`, `normaliseSentence`, `PASS_GREAT` / `PASS_OK`, the icons and the parrot. **Imports no page module.** |
 | `path.js` | The home tiles and the path: `renderPath(section)`, `TILE_UNITS`, `PRACTICE`, `SECTION_TITLES`, the generated units (Lo tuyo, Sobre mí, Your words), `pathUnits` / `unitsFor` / `allUnits`, `findLesson`. |
 | `match.js` | Match, the pairs game (ported from Deb-o-lingo, without her prizes). |
+| `build.js` | Build, the sentence game (ported from Mum-o-lingo at v14): frames from `FRAMES` in `content.js` filled with Palabras nouns, and *Now say it* (from Xerra) under a built line. |
 | `drill.js` | `startLesson`, `startPractice`, `loadPhrase`, `renderDrill`, level two, the past-tense gate, recording, the banner, `deletePhrase`, `renderComplete`. |
 | `score.js` | After an attempt: the comparison, the score card, the waveform and pitch canvases. |
 | `ask.js` | `cardChatPanel` (the ask box in the drill, the sheet and the Add review), `chatContext`, the kept notes. |
@@ -99,7 +100,7 @@ module per page. Older notes that say "in app.js" mean one of these.
 | `speech.js` | Azure synthesis and scoring, the browser-voice fallback. Same behaviour in all three apps. |
 | `audio.js` | Recorder, Player, the speech detector, waveform and pitch analysis. **Verbatim copy in all three apps.** |
 | `card-assistant.js` | The client for every Worker endpoint. |
-| `content.js` | `COURSE` (units → lessons → phrases). Hand-written, and the one file that is wholly this app's own. |
+| `content.js` | `COURSE` (units → lessons → phrases) and Build's `FRAMES`. Hand-written, and the one file that is wholly this app's own. |
 | `version.js` | `VERSION`. |
 
 To find where something lives: `grep -n "function name" docs/js/*.js`.
@@ -112,7 +113,7 @@ To find where something lives: `grep -n "function name" docs/js/*.js`.
   (in `app.js`) reads it and calls one `renderX()`, which replaces
   `view.innerHTML` and wires its own listeners. To navigate: set `state`,
   call `render()`.
-- **`state.tab`** is `learn`, `add`, `add-word`, `match` or `settings` (there is no
+- **`state.tab`** is `learn`, `add`, `add-word`, `match`, `build` or `settings` (there is no
   tab bar; the name is historical). Inside `learn`, **`state.stage`** is
   `path`, `drill`, `complete` or `about`, and **`state.section`** is which
   tile you are behind: `null` for home, `practice`, `words`, `past`,
@@ -231,6 +232,10 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   a sister app's is refused, a take finished after Skip stays with its card,
   and the offline download never reaches ElevenLabs as its rest runs out.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `build.js`: every sentence the frames make (`BUILD_PRINT=1` prints them),
+  every hint, a whole round, the tally and the square on home.
+- `build-say.js`: Build's *Now say it* — record, Yours, the score and the
+  chips, nothing filed.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `mumolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -287,10 +292,10 @@ state below changed, update this one.
 
 ## State
 
-- **v13 / `dadolingo-v13`** — `js/version.js` first, `sw.js` second.
+- **v14 / `dadolingo-v14`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
-  then four tiles: Practice, Words, Add phrases, All Phrases; the streak and
-  the cog. Sobre mí and The Past have no tile (their code is still here,
+  then five tiles: Practice, Words, Build, Add phrases, and All Phrases
+  across the last row; the streak and the cog. Sobre mí and The Past have no tile (their code is still here,
   unreachable; `about.js` is precached but never opened).
 - The course: Saludos (2 lessons), El restaurante (4), El mercado (3), En bici
   (4) behind Practice, then "Your phrases" — everything Dad adds. Palabras (5
@@ -329,3 +334,8 @@ state below changed, update this one.
 - v13: a take that finishes after a newer take has started is filed
   and scored but never replaces the newer one on screen (`takeSeq`).
   `notes/project.md`.
+- v14: Build, the sentence game, from Mum-o-lingo — eight frames of Dad's
+  own over his restaurant and bike nouns, a pink square third on home — with
+  Xerra's *Now say it* under a built line: Listen, the mic and Yours, scored
+  the whole-phrase way with a chip per word that says it, never filed.
+  `sayAloud`'s latest call wins, as in Mum's. `notes/home-and-navigation.md`.
