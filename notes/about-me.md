@@ -99,3 +99,12 @@ and they are the answer to "AI-generated content from life context".
 Xerra has all of this except the reset-button point, in the same shape. Keep
 them in step; the divergences that are deliberate are the deck-vs-unit shape
 (it has a deck list, this has a path) and the Spanish name.
+
+## Removed (v15)
+
+Sobre mí had no tile in this fork, but its page, route and Worker calls were
+still shipped and precached. Removed at the owner's request (December 2026,
+when the shared Gemini credit ran out and Mum-o-lingo's interview was the page
+that failed): `about.js`, its route in `app.js`, the `data-about` handler,
+`interview` / `aboutCards` in `card-assistant.js`, the precache line. Kept:
+`ABOUT_DECK` and any cards under it, and the `aboutMe` store in the backup.

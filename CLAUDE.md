@@ -94,7 +94,6 @@ module per page. Older notes that say "in app.js" mean one of these.
 | `quick.js` | Add phrases (the "quick" section): the ask box, typing one in by hand, the list of his phrases. |
 | `setup.js` | Setup: the three steps, the `DAD1-` setup code, every check and its fix-it message. The keys are entered here and nowhere else. |
 | `phrases.js` | All Phrases, the phrase sheet (`showPhrase`), the editor (`editPhrase`) and its AI rebuild. |
-| `about.js` | Sobre mí: the interview and the cards it writes. |
 | `settings.js` | Settings, the version panel, the storage line. |
 | `store.js` | All persisted data and its rules: `library`, `settings`, `progress`, `aboutMe`, `attemptScore`, `ASPECTS`, `genderOf`, `matchTally`, IndexedDB. |
 | `speech.js` | Azure synthesis and scoring, the browser-voice fallback. Same behaviour in all three apps. |
@@ -115,7 +114,7 @@ To find where something lives: `grep -n "function name" docs/js/*.js`.
   call `render()`.
 - **`state.tab`** is `learn`, `add`, `add-word`, `match`, `build` or `settings` (there is no
   tab bar; the name is historical). Inside `learn`, **`state.stage`** is
-  `path`, `drill`, `complete` or `about`, and **`state.section`** is which
+  `path`, `drill` or `complete`, and **`state.section`** is which
   tile you are behind: `null` for home, `practice`, `words`, `past`,
   `phrases`, `quick`. `state.lesson` is the queue being drilled.
 - **Tiles are a filter over one path renderer.** `renderPath(section)` draws
@@ -208,7 +207,7 @@ tools/checks/run.sh smoke      # one of them
 dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 
 - `smoke.js` walks every page — a lesson with a recording scored by a fake
-  Azure, Words and Add a word, the shape gate behind The Past, Sobre mí,
+  Azure, Words and Add a word, the shape gate behind The Past,
   Quick, All Phrases and the editor, Add a card, Settings —
   and fails on any console error.
 - `match.js` plays Match: Read and Listen, the pair sizes, the tallies, the
@@ -292,11 +291,11 @@ state below changed, update this one.
 
 ## State
 
-- **v14 / `dadolingo-v14`** — `js/version.js` first, `sw.js` second.
+- **v15 / `dadolingo-v15`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then five tiles: Practice, Words, Build, Add phrases, and All Phrases
-  across the last row; the streak and the cog. Sobre mí and The Past have no tile (their code is still here,
-  unreachable; `about.js` is precached but never opened).
+  across the last row; the streak and the cog. The Past has no tile (its code is still here, unreachable); Sobre mí was
+  removed at v15.
 - The course: Saludos (2 lessons), El restaurante (4), El mercado (3), En bici
   (4) behind Practice, then "Your phrases" — everything Dad adds. Palabras (5
   lessons: question words ×2, restaurant words ×2, bike words) behind Words.
@@ -339,3 +338,6 @@ state below changed, update this one.
   Xerra's *Now say it* under a built line: Listen, the mic and Yours, scored
   the whole-phrase way with a chip per word that says it, never filed.
   `sayAloud`'s latest call wins, as in Mum's. `notes/home-and-navigation.md`.
+- v15: Sobre mí's code removed (`about.js`, its route, `interview` /
+  `aboutCards`); it had no tile. The `aboutMe` store stays in the backup.
+  `notes/about-me.md`.
