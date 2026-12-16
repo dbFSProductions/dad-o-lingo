@@ -319,15 +319,8 @@ export function renderPath(section = null) {
     })
   );
 
-  /* The one tile that opens a page rather than a list: Sobre mí leads to the
-     interview that fills it, and its cards are listed there. */
-  view.querySelectorAll("[data-about]").forEach((button) =>
-    button.addEventListener("click", () => {
-      stopEverything();
-      state.stage = "about";
-      render();
-    })
-  );
+  /* Sobre mí's page and interview were removed at v15 (it had no tile here
+     since the fork); any cards it wrote stay in All Phrases. */
 
   const practice = document.getElementById("practice");
   if (practice) practice.onclick = () => startPractice();
@@ -436,7 +429,7 @@ export function renderPath(section = null) {
           .map(
             (tile) => `
           <button class="tile tile-${tile.colour}" ${
-            tile.key === "about" ? `data-about="1"` : tile.key === "build" ? `data-open-build="1"` : `data-section="${tile.key}"`
+            tile.key === "build" ? `data-open-build="1"` : `data-section="${tile.key}"`
           }>
             <span class="tile-mark" aria-hidden="true">${tile.mark}</span>
             <span class="tile-title">${esc(tile.title)}</span>

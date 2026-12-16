@@ -19,8 +19,6 @@ const WORKER_ROUTES = {
   "/chat": (body) => (/SOUNDS|sounds like/i.test(JSON.stringify(body))
     ? { reply: "SOUNDS: ven-tanner\nPICTURE: A tanner called Ven climbs in through the window." }
     : { reply: "Because that is how it is said." }),
-  "/interview": { reply: "Where do you live?" },
-  "/about-cards": { cards: [{ ...CARD, text: "Vivo en Barcelona.", translation: "I live in Barcelona." }] },
 };
 
 (async () => {
