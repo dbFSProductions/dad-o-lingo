@@ -205,3 +205,19 @@ Without the speech key he can still record and play Yours. Next waits while
 recording or scoring; Next, Finish and Home stop a take. Nothing is filed.
 `tools/checks/build-say.js`.
 
+## The refreshed look: what its review found (December 2026)
+
+- **Lettering has its own reds, greens and blues.** `--red`, `--green-dark` and
+  `--blue-dark` are fills; as words on the dark surfaces they fell as low as
+  1.8:1. Words use `--red-ink`, `--ok-ink`, `--link-ink` and `--phrases-ink`,
+  each with a light version for dark mode.
+- **`render()` calls `applyFestiveTheme()`**, so the festive colours come and go
+  with the ribbon when the app is left open past midnight.
+- **The ribbon is one line.** When its small text has no room beside the
+  greeting it wraps to a second line that the fixed height hides.
+- **`.card` is defined twice**, and the later, plainer one flattens any coloured
+  edge set by a single class. `.card.aspect-verdict` and friends sit after it.
+- `.rows-spaced` is a grid with a `minmax(0, 1fr)` column, or one long row
+  pushes the page sideways.
+
+`tools/checks/ui-refresh.js` measures all of it, with the clock pinned.

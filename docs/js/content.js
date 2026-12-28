@@ -32,8 +32,8 @@ export const COURSE = [
     id: "saludos",
     title: "Saludos",
     subtitle: "Hello, please and thank you",
-    color: "#58cc02",
-    colorDark: "#46a302",
+    color: "var(--green)",
+    colorDark: "var(--green-dark)",
     lessons: [
       {
         id: "saludos-1",
@@ -123,8 +123,8 @@ export const COURSE = [
     id: "restaurante",
     title: "El restaurante",
     subtitle: "A table, the fish, and a Rioja",
-    color: "#ff9600",
-    colorDark: "#e08600",
+    color: "var(--orange)",
+    colorDark: "var(--orange-dark)",
     lessons: [
       {
         id: "restaurante-1",
@@ -296,8 +296,8 @@ export const COURSE = [
     id: "mercado",
     title: "El mercado",
     subtitle: "Fish, cheese, ham, and paying",
-    color: "#ce82ff",
-    colorDark: "#a568cc",
+    color: "var(--purple)",
+    colorDark: "var(--purple-dark)",
     lessons: [
       {
         id: "mercado-1",
@@ -428,8 +428,8 @@ export const COURSE = [
     id: "bici",
     title: "En bici",
     subtitle: "Collserola, Tibidabo, and the café stop",
-    color: "#ff4b4b",
-    colorDark: "#e04343",
+    color: "var(--red)",
+    colorDark: "var(--red-dark)",
     lessons: [
       {
         id: "bici-1",
