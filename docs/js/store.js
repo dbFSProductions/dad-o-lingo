@@ -191,6 +191,7 @@ async function idbPut(store, key, value) {
     tx.objectStore(store).put(value, key);
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error ?? new DOMException("The write was stopped.", "AbortError"));
   });
 }
 
@@ -464,6 +465,12 @@ export function attemptScore(attempt) {
   const heard = (attempt?.words ?? []).some((w) => w.errorType !== "Omission" && w.errorType !== "Insertion");
   if (typeof melody !== "number" || !heard) return words;
   return Math.max(0, words - MELODY_WEIGHT * Math.max(0, MELODY_FREE - melody));
+}
+
+/** True when Azure ran and heard no speech. A go that could not be scored for
+    any other reason (no key, no signal) is not marked and still counts as said. */
+export function attemptScoringFailed(attempt) {
+  return Boolean(attempt?.scoringFailed);
 }
 
 export function uid() {
@@ -743,10 +750,11 @@ export const library = {
 
   /* Attempts that counted. A scored attempt counts if it passed; an unscored
      one counts on its own, because with no Azure key there is no score to
-     judge it by and a card would otherwise never leave level one. */
+     judge it by and a card would otherwise never leave level one. A go Azure
+     heard nothing in was not said, so it never counts. */
   goodAttempts(phraseID) {
     return this.attemptsFor(phraseID).filter(
-      (a) => attemptScore(a) == null || attemptScore(a) >= RECALL_PASS
+      (a) => !attemptScoringFailed(a) && (attemptScore(a) == null || attemptScore(a) >= RECALL_PASS)
     ).length;
   },
 

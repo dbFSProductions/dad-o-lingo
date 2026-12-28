@@ -231,6 +231,9 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   a sister app's is refused, a take finished after Skip stays with its card,
   and the offline download never reaches ElevenLabs as its rest runs out.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `drill-fixes.js`: the bugs from Xerra's December 2026 review that were here
+  too — the Record button mid-take, silent goes, a full phone, sound after
+  leaving a page, an English-only word.
 - `build.js`: every sentence the frames make (`BUILD_PRINT=1` prints them),
   every hint, a whole round, the tally and the square on home.
 - `build-say.js`: Build's *Now say it* — record, Yours, the score and the
@@ -291,7 +294,7 @@ state below changed, update this one.
 
 ## State
 
-- **v15 / `dadolingo-v15`** — `js/version.js` first, `sw.js` second.
+- **v16 / `dadolingo-v16`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then five tiles: Practice, Words, Build, Add phrases, and All Phrases
   across the last row; the streak and the cog. The Past has no tile (its code is still here, unreachable); Sobre mí was
@@ -341,3 +344,7 @@ state below changed, update this one.
 - v15: Sobre mí's code removed (`about.js`, its route, `interview` /
   `aboutCards`); it had no tile. The `aboutMe` store stays in the backup.
   `notes/about-me.md`.
+- v16: bugs shared with Xerra (its v188) — the Record button follows the
+  recorder, a go Azure heard nothing in no longer counts (`scoringFailed`),
+  sound asked for on a page you have left is dropped (`soundTicket`).
+  `notes/drill.md`.
