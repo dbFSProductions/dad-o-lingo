@@ -291,7 +291,7 @@ state below changed, update this one.
 
 ## State
 
-- **v15 / `dadolingo-v15`** — `js/version.js` first, `sw.js` second.
+- **v16 / `dadolingo-v16`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then five tiles: Practice, Words, Build, Add phrases, and All Phrases
   across the last row; the streak and the cog. The Past has no tile (its code is still here, unreachable); Sobre mí was
@@ -341,3 +341,7 @@ state below changed, update this one.
 - v15: Sobre mí's code removed (`about.js`, its route, `interview` /
   `aboutCards`); it had no tile. The `aboutMe` store stays in the backup.
   `notes/about-me.md`.
+- v16: Warm Mediterranean & Tactile UI refresh (Plus Jakarta Sans + Fraunces
+  vendored fonts, elevated cards) plus auto-expiring seasonal festive overlay
+  (Dec 15 – Jan 11: Navidad / Año Nuevo / Reyes, Perico's golden Three Kings
+  crown, `?festive=0 | xmas | newyear | kings` preview switches).
