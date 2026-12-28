@@ -231,6 +231,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   a sister app's is refused, a take finished after Skip stays with its card,
   and the offline download never reaches ElevenLabs as its rest runs out.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `ui-refresh.js`: dark-mode lettering measured, the festive look starting and
+  ending with the app left open, its ribbon, and nothing scrolling sideways.
 - `build.js`: every sentence the frames make (`BUILD_PRINT=1` prints them),
   every hint, a whole round, the tally and the square on home.
 - `build-say.js`: Build's *Now say it* — record, Yours, the score and the
