@@ -232,6 +232,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   and the offline download never reaches ElevenLabs as its rest runs out.
 - `history-limit.js`: five goes a phrase, with the same level as
   the whole history gives; a full phone rescued; refused deletes and restores.
+- `leftover-audio.js`: recordings no go points at go at start; everything that
+  only looks like one stays.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
 - `ui-refresh.js`: dark-mode lettering measured, the festive look starting and
   ending with the app left open, its ribbon, and nothing scrolling sideways.
@@ -298,7 +300,7 @@ state below changed, update this one.
 
 ## State
 
-- **v18 / `dadolingo-v18`** — `js/version.js` first, `sw.js` second.
+- **v19 / `dadolingo-v19`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then five tiles: Practice, Words, Build, Add phrases, and All Phrases
   across the last row; the streak and the cog. The Past has no tile (its code is still here, unreachable); Sobre mí was
@@ -360,3 +362,5 @@ state below changed, update this one.
   `library.past` so levels don't change; a delete or a
   restore the phone refuses changes nothing (backup format 2). From Xerra's
   v190. `notes/project.md`.
+- v19: recordings no go points at are deleted at start
+  (`library.sweepRecordings`). From Xerra's v191. `notes/project.md`.

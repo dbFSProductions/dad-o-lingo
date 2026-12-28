@@ -306,3 +306,21 @@ newer than the file, isn't needed: the course here is code, not saved data.
 
 Not carried over: the summary has no Review ladder, because this app has no
 Review. If Review is ported, old goes count for nothing on its ladder.
+
+## v19 — leftover recordings are swept at start
+
+From Xerra's v191. `clearPurgedAudio` deletes the recordings of goes the app let go, so it only
+knows the ones it had listed. Two kinds stayed for good, unseen: a go recorded
+while the phone was too full to save it (the audio is written first), and a go
+missing from a backup that was then restored. `library.sweepRecordings` runs
+once at start and deletes any recording no go points at. dbFS agreed to it on
+28 December 2026.
+
+It deletes for good, so it does nothing when the stored history is missing,
+unreadable or not a list, or when saving is frozen after a failed restore; and a
+recording must have no go twice, three seconds apart, in memory and on disk,
+because a go is saved just after its audio.
+
+One thing it does take: until now, restoring the wrong backup and then the right
+one brought the recordings back, however long after. Now they are gone once the
+app has been opened in between.
