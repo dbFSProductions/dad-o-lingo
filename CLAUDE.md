@@ -231,6 +231,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   a sister app's is refused, a take finished after Skip stays with its card,
   and the offline download never reaches ElevenLabs as its rest runs out.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `ui-refresh.js`: dark-mode lettering measured, the festive look starting and
+  ending with the app left open, its ribbon, and nothing scrolling sideways.
 - `build.js`: every sentence the frames make (`BUILD_PRINT=1` prints them),
   every hint, a whole round, the tally and the square on home.
 - `build-say.js`: Build's *Now say it* — record, Yours, the score and the
@@ -291,7 +293,7 @@ state below changed, update this one.
 
 ## State
 
-- **v15 / `dadolingo-v15`** — `js/version.js` first, `sw.js` second.
+- **v16 / `dadolingo-v16`** — `js/version.js` first, `sw.js` second.
 - Home: a red "Finish setting up" bar until Setup is done, the Match strip,
   then five tiles: Practice, Words, Build, Add phrases, and All Phrases
   across the last row; the streak and the cog. The Past has no tile (its code is still here, unreachable); Sobre mí was
@@ -341,3 +343,7 @@ state below changed, update this one.
 - v15: Sobre mí's code removed (`about.js`, its route, `interview` /
   `aboutCards`); it had no tile. The `aboutMe` store stays in the backup.
   `notes/about-me.md`.
+- v16: Warm Mediterranean & Tactile UI refresh (Plus Jakarta Sans + Fraunces
+  vendored fonts, elevated cards) plus auto-expiring seasonal festive overlay
+  (Dec 15 – Jan 11: Navidad / Año Nuevo / Reyes, Perico's golden Three Kings
+  crown, `?festive=0 | xmas | newyear | kings` preview switches).
