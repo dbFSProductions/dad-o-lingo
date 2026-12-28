@@ -149,9 +149,9 @@ learner's own best will sit wherever it sits.
 
 Xerra keeps the weakest word.
 
-## The Record button, silent goes, and sounds that follow you (v16)
+## The Record button, silent goes, and sounds that follow you (v17)
 
-Xerra's December 2026 code review (its v188) found bugs in code this app
+Xerra's December 2026 code review (its v189) found bugs in code this app
 shares. The ones that were here too, and what was done:
 
 - **The Record button went out while still recording** if the card was
