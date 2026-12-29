@@ -25,6 +25,7 @@ const KEYS = {
   replies: "dadolingo.replies",
   past: "dadolingo.past",
   purgedAudio: "dadolingo.purgedAudio",
+  leftoverAudio: "dadolingo.leftoverAudio",
   aboutMe: "dadolingo.aboutMe",
   match: "dadolingo.match",
   build: "dadolingo.build",
@@ -91,6 +92,8 @@ const RECALL_PASS = 75; // the same "understandable" line the lesson banner uses
 /* Goes kept in full for each phrase; older ones are folded into
    `library.past` (see `library.prune`). */
 export const ATTEMPTS_KEEP = 5;
+// How long a recording no go points at is kept, in case its go comes back.
+export const LEFTOVER_DAYS = 30;
 
 /* Dot in a box, or line — the shape of a past sentence, ported from Deb-o-lingo
    (which took it from Xerra). A **dot in a box** is an event with a shut box of
@@ -232,6 +235,15 @@ async function idbDeleteMany(store, keys) {
     tx.onabort = () => reject(tx.error ?? new DOMException("The write was stopped.", "AbortError"));
   });
 }
+async function idbKeys(store) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, "readonly");
+    const request = tx.objectStore(store).getAllKeys();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
 
 async function idbClear(store) {
   const db = await openDB();
@@ -311,6 +323,7 @@ export const audioStore = {
   getRecording: (key) => idbGet(STORE_RECORDINGS, key),
   deleteRecording: (key) => idbDelete(STORE_RECORDINGS, key),
   deleteRecordings: (keys) => idbDeleteMany(STORE_RECORDINGS, keys),
+  recordingKeys: () => idbKeys(STORE_RECORDINGS),
   clearModelCache: () => idbClear(STORE_MODEL),
 
   putPicture: (key, blob) => idbPut(STORE_PICTURES, key, blob),
@@ -962,6 +975,42 @@ export const library = {
       // Still listed; next time.
     } finally {
       this.clearingAudio = false;
+    }
+  },
+
+  /* Recordings no go points at: one made when the phone was too full to save
+     its go, or one whose go was missing from a restored backup. Nothing can
+     show or play them, and `clearPurgedAudio` only knows the goes it let go.
+     Looked for once, at start (v19).
+
+     Its go may still come back, from a backup or from another tab, and
+     deleting is for good. So a leftover is only noted, with the date, and
+     deleted at a start LEFTOVER_DAYS later if it has had no go since. A
+     history that is missing or can't be read says nothing about what is a
+     leftover, so then nothing is noted or deleted. */
+  async sweepRecordings() {
+    try {
+      const keys = await audioStore.recordingKeys();
+      const stored = readJSON(KEYS.attempts, null);
+      if (storageHealth.frozen || !Array.isArray(stored)) return;
+      const known = new Set([...stored, ...this.attempts].map((a) => a?.id));
+      const before = readJSON(KEYS.leftoverAudio, null) ?? {};
+      const now = Date.now();
+      const noted = {};
+      const gone = [];
+      for (const key of keys) {
+        if (known.has(key)) continue;
+        // Not a date, or one still to come (the clock was changed): start again.
+        const since = Number.isFinite(before[key]) && before[key] <= now ? before[key] : now;
+        if (now - since >= LEFTOVER_DAYS * 86400e3) gone.push(key);
+        else noted[key] = since;
+      }
+      if (gone.length) await audioStore.deleteRecordings(gone);
+      // Not `writeJSON`: a refusal here is nothing to tell anyone about.
+      if (Object.keys(noted).length) localStorage.setItem(KEYS.leftoverAudio, JSON.stringify(noted));
+      else localStorage.removeItem(KEYS.leftoverAudio);
+    } catch {
+      // Next time.
     }
   },
 

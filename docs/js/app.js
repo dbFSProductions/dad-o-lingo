@@ -115,6 +115,7 @@ progress.load();
 aboutMe.load();
 matchTally.load();
 buildTally.load();
+library.sweepRecordings();
 state.showTranslation = settings.showTranslationUpFront;
 
 /* Dad-o-lingo opens on Setup until the keys are in, so the first thing he sees
